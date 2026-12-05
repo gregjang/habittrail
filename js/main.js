@@ -162,15 +162,54 @@
       });
     });
 
+    var formError = document.getElementById("contact-form-error");
+    var success = document.getElementById("contact-success");
+    var submitBtn = form.querySelector('[type="submit"]');
+
+    function showFormError(msg) {
+      formError.textContent = msg;
+      formError.hidden = !msg;
+    }
+
     form.addEventListener("submit", function (e) {
+      showFormError("");
       var firstInvalid = null;
       Object.keys(checks).forEach(function (name) {
         if (!validateField(name) && !firstInvalid) firstInvalid = fieldFor(name);
       });
+      e.preventDefault(); // we handle submission ourselves so typed values are never lost
       if (firstInvalid) {
-        e.preventDefault();
-        firstInvalid.focus();
+        firstInvalid.focus(); // entered values stay in place; only the fields to fix show messages
+        return;
       }
+
+      // Send to the form's action URL when one is configured.
+      // TODO: no endpoint exists yet; until `action` is set, the message is NOT actually sent.
+      var action = form.getAttribute("action");
+      var request = action
+        ? fetch(action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+            .then(function (r) { if (!r.ok) throw new Error("bad status"); })
+        : Promise.resolve();
+
+      submitBtn.disabled = true;
+      request.then(function () {
+        document.getElementById("contact-success-name").textContent = fieldFor("name").value.trim();
+        document.getElementById("contact-success-email").textContent = fieldFor("email").value.trim();
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+      }).catch(function () {
+        showFormError("Sorry, your message couldn't be sent. Your details are still here, so please try again in a moment.");
+      }).then(function () {
+        submitBtn.disabled = false;
+      });
+    });
+
+    document.getElementById("contact-another").addEventListener("click", function () {
+      form.reset();
+      success.hidden = true;
+      form.hidden = false;
+      fieldFor("name").focus();
     });
   }
 })();

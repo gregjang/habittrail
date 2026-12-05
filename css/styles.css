@@ -420,3 +420,12 @@ footer p { margin: 0; }
   :root:not([data-theme="light"]) .field input[aria-invalid="true"],
   :root:not([data-theme="light"]) .field textarea[aria-invalid="true"] { border-color: #FF8A80; }
 }
+.contact-form[hidden], .form-success[hidden], .form-error[hidden] { display: none; }
+.form-error { margin: 0; padding: var(--space-m); border: 2px solid #B3261E; border-radius: 8px; color: #B3261E; font-weight: 500; }
+.form-success { max-width: 40rem; padding: var(--space-l); background: var(--color-secondary-soft); border: 2px solid var(--color-primary); border-radius: var(--radius-card); }
+.form-success h3 { margin-top: 0; }
+.form-success .button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+[data-theme="dark"] .form-error { color: #FF8A80; border-color: #FF8A80; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .form-error { color: #FF8A80; border-color: #FF8A80; }
+}

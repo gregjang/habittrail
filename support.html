@@ -76,8 +76,14 @@
           <textarea id="contact-message" name="message" rows="6" required aria-describedby="contact-message-error"></textarea>
           <p class="field-error" id="contact-message-error" hidden></p>
         </div>
+        <p class="form-error" id="contact-form-error" role="alert" hidden></p>
         <button type="submit" class="button">Send message</button>
       </form>
+      <div class="form-success" id="contact-success" tabindex="-1" hidden>
+        <h3>Thank you, <span id="contact-success-name"></span>!</h3>
+        <p>We've received your message and will reply to <strong id="contact-success-email"></strong> soon.</p>
+        <button type="button" class="button" id="contact-another">Send another message</button>
+      </div>
     </section>
   </main>
 
