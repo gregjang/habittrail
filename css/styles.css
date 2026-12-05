@@ -9,6 +9,8 @@
   --color-text: #1F2A24;
   --color-surface: #FFFFFF;
   --color-border: #E3E6DD;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #266649;
 
   --font-heading: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -22,6 +24,33 @@
   --radius-card: 16px;
 
   --content-width: 960px;
+}
+
+/* ---------- Dark theme ---------- */
+/* Follows the system unless the visitor chose a theme (data-theme). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-primary: #6CC49C;
+    --color-primary-hover: #8AD3B1;
+    --color-on-primary: #10211A;
+    --color-secondary-soft: #2A2519;
+    --color-bg: #121A16;
+    --color-text: #E8EEE9;
+    --color-surface: #1B2621;
+    --color-border: #2F3D36;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --color-primary: #6CC49C;
+  --color-primary-hover: #8AD3B1;
+  --color-on-primary: #10211A;
+  --color-secondary-soft: #2A2519;
+  --color-bg: #121A16;
+  --color-text: #E8EEE9;
+  --color-surface: #1B2621;
+  --color-border: #2F3D36;
+  color-scheme: dark;
 }
 
 /* ---------- Base ---------- */
@@ -119,12 +148,12 @@ nav a[aria-current="page"] {
   padding: 12px var(--space-l);
   border-radius: var(--radius-button);
   background: var(--color-primary);
-  color: #FFFFFF;
+  color: var(--color-on-primary);
   font-weight: 500;
   text-decoration: none;
   transition: background-color 0.15s ease;
 }
-.button:hover { background: #266649; }
+.button:hover { background: var(--color-primary-hover); }
 
 /* ---------- Intro (hero) ---------- */
 [aria-labelledby="intro-heading"] {
@@ -305,4 +334,56 @@ footer p { margin: 0; }
 @media (max-width: 480px) {
   nav ul { gap: 0; }
   nav a { padding-inline: 6px; }
+}
+
+/* ---------- Header controls, menu, FAQ accordion (added by js/main.js) ---------- */
+.header-actions { display: flex; gap: var(--space-s); margin-left: auto; }
+.icon-button {
+  min-height: 44px;
+  padding: 0 var(--space-m);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.icon-button:hover { border-color: var(--color-primary); }
+.menu-toggle { display: none; } /* only on narrow screens */
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.faq-question::after {
+  content: "+";
+  flex: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-primary);
+}
+.faq-question[aria-expanded="true"]::after { content: "2"; }
+.faq-answer { margin-top: var(--space-s); }
+.faq-answer[hidden] { display: none; }
+.faq li h3 { margin-bottom: 0; }
+
+@media (max-width: 599px) {
+  .js .menu-toggle { display: inline-block; }
+  .js nav { display: none; width: 100%; }
+  .js nav.is-open { display: block; }
+  .js nav ul { flex-direction: column; gap: 0; }
+  .js nav a { padding: 12px var(--space-s); }
 }
