@@ -408,3 +408,15 @@ footer p { margin: 0; }
 }
 .field textarea { resize: vertical; }
 .contact-form .button { justify-self: start; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.field-error { margin: 0; color: #B3261E; font-size: 0.95rem; font-weight: 500; }
+.field-error[hidden] { display: none; }
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] { border-color: #B3261E; border-width: 2px; }
+[data-theme="dark"] .field-error { color: #FF8A80; }
+[data-theme="dark"] .field input[aria-invalid="true"],
+[data-theme="dark"] .field textarea[aria-invalid="true"] { border-color: #FF8A80; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .field-error { color: #FF8A80; }
+  :root:not([data-theme="light"]) .field input[aria-invalid="true"],
+  :root:not([data-theme="light"]) .field textarea[aria-invalid="true"] { border-color: #FF8A80; }
+}

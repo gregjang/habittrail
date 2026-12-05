@@ -111,4 +111,66 @@
       panel.hidden = !open;
     });
   });
+
+  /* ---------- Contact form validation (custom messages, no reliance on browser bubbles) ---------- */
+  var form = document.querySelector(".contact-form");
+  if (form) {
+    var EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+
+    var checks = {
+      name: function (v) {
+        if (!v) return "Please enter your name.";
+        return "";
+      },
+      email: function (v) {
+        if (!v) return "Please enter your email address.";
+        if (/\s/.test(v)) return "Your email address can't contain spaces.";
+        if (v.indexOf("@") === -1) return "Your email address is missing the @ symbol. It should look like name@example.com.";
+        if (v.indexOf("@") !== v.lastIndexOf("@")) return "Your email address can only contain one @ symbol.";
+        if (v.charAt(0) === "@") return "Please enter the part of your email address before the @ symbol.";
+        if (v.charAt(v.length - 1) === "@") return "Please enter the part of your email address after the @ symbol, such as example.com.";
+        if (!EMAIL_RE.test(v)) return "The domain in your email address looks incomplete. It should look like name@example.com.";
+        return "";
+      },
+      message: function (v) {
+        if (!v) return "Please enter a message so we know how to help.";
+        return "";
+      }
+    };
+
+    function fieldFor(name) { return form.elements[name]; }
+
+    function validateField(name) {
+      var input = fieldFor(name);
+      var error = document.getElementById(input.getAttribute("aria-describedby"));
+      var msg = checks[name](input.value.trim());
+      error.textContent = msg;
+      error.hidden = !msg;
+      if (msg) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+      return !msg;
+    }
+
+    Object.keys(checks).forEach(function (name) {
+      var input = fieldFor(name);
+      // Validate when leaving a field; once it shows an error, re-check as the user types.
+      input.addEventListener("blur", function () {
+        if (input.value !== "" || input.hasAttribute("aria-invalid")) validateField(name);
+      });
+      input.addEventListener("input", function () {
+        if (input.hasAttribute("aria-invalid")) validateField(name);
+      });
+    });
+
+    form.addEventListener("submit", function (e) {
+      var firstInvalid = null;
+      Object.keys(checks).forEach(function (name) {
+        if (!validateField(name) && !firstInvalid) firstInvalid = fieldFor(name);
+      });
+      if (firstInvalid) {
+        e.preventDefault();
+        firstInvalid.focus();
+      }
+    });
+  }
 })();
