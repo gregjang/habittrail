@@ -150,6 +150,13 @@ nav a[aria-current="page"] {
   padding: 0;
   list-style: none;
 }
+/* Wide screens: exactly 3 equal columns, one gap value for rows and columns */
+@media (min-width: 900px) {
+  [aria-labelledby="features-heading"] ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-l);
+  }
+}
 [aria-labelledby="features-heading"] li {
   padding: var(--space-l) var(--space-m) var(--space-m);
   background: var(--color-surface);
