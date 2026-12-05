@@ -29,11 +29,17 @@ The icons are also inlined in `index.html` so they take the text color
 | License | unDraw License: free for personal and commercial use, no attribution required. Full text: [`assets/illustrations/LICENSE-undraw.txt`](assets/illustrations/LICENSE-undraw.txt), copied from https://undraw.co/license on 2026-12-05 |
 | Copyright | Copyright 2026 Katerina Limpitsouni |
 | Restrictions | Do not redistribute illustrations in packs, build a similar or competing service, or use them for AI/ML training. Using them to decorate this website is the intended use. |
-| Modification | The accent color `#6c63ff` was changed to the brand primary `#2B7556` (modifying is allowed). |
+| Modification | The accent color `#6c63ff` was changed to the brand primary `#2B7556` in every illustration (modifying is allowed). |
 
-| File | Used in |
-|---|---|
-| `assets/illustrations/healthy-habit.svg` | `index.html`, hero section (decorative, `alt=""`) |
+| File | unDraw illustration | Used in |
+|---|---|---|
+| `assets/illustrations/healthy-habit.svg` | "Healthy habit" (`healthy-habit_2ata`) | `index.html`, hero section |
+| `assets/illustrations/mobile-app.svg` | "Mobile app" (`mobile-app_aftb`) | `index.html`, download section |
+| `assets/illustrations/faq.svg` | "FAQ" (`faq_pgxi`) | `support.html`, page intro |
+| `assets/illustrations/private-data.svg` | "Private data" (`private-data_934y`) | `privacy.html`, page intro |
+
+All four are decorative (`alt=""`) and use the same recolor (`#6c63ff` to `#2B7556`).
+Original files: `https://cdn.undraw.co/illustrations/<id>.svg`.
 
 ## Fonts: Google Fonts
 

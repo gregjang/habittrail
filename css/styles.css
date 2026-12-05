@@ -220,8 +220,30 @@ nav a[aria-current="page"] {
   color: var(--color-primary);
 }
 
+/* Support / Privacy: text on the left, decorative illustration on the right */
+.page-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-l);
+}
+.page-intro > div { flex: 1 1 320px; }
+.page-intro p { max-width: 70ch; margin-bottom: 0; }
+.page-intro img {
+  flex: 0 1 280px;
+  width: min(100%, 280px);
+  height: auto;
+}
+
 /* ---------- Download call-to-action ---------- */
 #download { text-align: center; }
+.download-illustration {
+  display: block;
+  width: min(100%, 220px);
+  height: auto;
+  margin: var(--space-l) auto 0;
+}
 #download p:not(:last-child) { margin-inline: auto; max-width: 48ch; }
 
 /* ---------- Help links ---------- */
