@@ -174,14 +174,31 @@ nav a[aria-current="page"] {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-[aria-labelledby="features-heading"] li {
+[aria-labelledby="features-heading"] li,
+.faq li {
   padding: var(--space-l) var(--space-m) var(--space-m);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-top: 4px solid var(--color-secondary);
   border-radius: var(--radius-card);
 }
-[aria-labelledby="features-heading"] li p { margin: 0; }
+[aria-labelledby="features-heading"] li p,
+.faq li p { margin: 0; }
+
+/* ---------- Text pages (Support, Privacy) ---------- */
+.prose > p,
+.prose > ul:not(.faq) { max-width: 70ch; }
+.prose > ul:not(.faq) { padding-left: var(--space-l); }
+.prose li { margin-bottom: var(--space-s); }
+.faq {
+  display: grid;
+  gap: var(--space-m);
+  max-width: 70ch;
+  margin: var(--space-l) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.faq li { margin-bottom: 0; }
 
 /* ---------- Download call-to-action ---------- */
 #download { text-align: center; }
