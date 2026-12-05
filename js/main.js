@@ -213,12 +213,13 @@
         return;
       }
 
-      // Send to the form's action URL when one is configured.
-      var action = form.getAttribute("action");
-      var request = action
-        ? fetch(action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
-            .then(function (r) { if (!r.ok) throw new Error("bad status"); })
-        : Promise.resolve();
+      // Netlify Forms: POST the fields URL-encoded (JSON isn't supported) to the site root.
+      // The hidden "form-name" input tells Netlify which form this is.
+      var request = fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString()
+      }).then(function (r) { if (!r.ok) throw new Error("bad status"); });
 
       submitBtn.disabled = true;
       request.then(function () {
