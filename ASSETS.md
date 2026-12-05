@@ -21,6 +21,20 @@ each source again before adding or updating an asset: licenses can change.
 The icons are also inlined in `index.html` so they take the text color
 (`currentColor`). The files in `assets/icons/` are the original copies.
 
+## Illustration: unDraw
+
+| Item | Details |
+|---|---|
+| Source | https://undraw.co (illustration "Healthy habit", https://cdn.undraw.co/illustrations/healthy-habit_2ata.svg) |
+| License | unDraw License: free for personal and commercial use, no attribution required. Full text: [`assets/illustrations/LICENSE-undraw.txt`](assets/illustrations/LICENSE-undraw.txt), copied from https://undraw.co/license on 2026-12-05 |
+| Copyright | Copyright 2026 Katerina Limpitsouni |
+| Restrictions | Do not redistribute illustrations in packs, build a similar or competing service, or use them for AI/ML training. Using them to decorate this website is the intended use. |
+| Modification | The accent color `#6c63ff` was changed to the brand primary `#2B7556` (modifying is allowed). |
+
+| File | Used in |
+|---|---|
+| `assets/illustrations/healthy-habit.svg` | `index.html`, hero section (decorative, `alt=""`) |
+
 ## Fonts: Google Fonts
 
 | Font | Use | License |

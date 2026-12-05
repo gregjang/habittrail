@@ -145,6 +145,12 @@ nav a[aria-current="page"] {
   font-size: 1.125rem;
   text-wrap: pretty; /* avoids single-word last lines */
 }
+/* Decorative illustration (unDraw) below the CTA: scales down, never overflows */
+.hero-illustration {
+  width: min(100%, 280px);
+  height: auto;
+  margin-top: var(--space-m);
+}
 /* CTA gets extra room above it */
 [aria-labelledby="intro-heading"] p:last-of-type { margin-top: var(--space-s); }
 
