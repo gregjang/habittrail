@@ -152,6 +152,13 @@ nav a[aria-current="page"] {
   padding: 0;
   list-style: none;
 }
+/* Exactly 4 cards: balanced 2x2 instead of 3 + 1 (any other count keeps
+   the automatic layout above). Needs :has(); older browsers fall back to it. */
+@media (min-width: 560px) {
+  [aria-labelledby="features-heading"] ul:has(> li:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 [aria-labelledby="features-heading"] li {
   padding: var(--space-l) var(--space-m) var(--space-m);
   background: var(--color-surface);
