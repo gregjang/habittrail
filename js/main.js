@@ -43,11 +43,8 @@
     function renderThemeBtn() {
       var dark = currentTheme() === "dark";
       themeBtn.setAttribute("aria-pressed", String(dark));
-      themeBtn.textContent = dark ? "Dark theme" : "Light theme";
-      themeBtn.setAttribute(
-        "aria-label",
-        dark ? "Dark theme on. Switch to light theme" : "Light theme on. Switch to dark theme"
-      );
+      // Constant name; the pressed state carries on/off, so it is announced once.
+      themeBtn.textContent = "Dark theme";
     }
     themeBtn.addEventListener("click", function () {
       var next = currentTheme() === "dark" ? "light" : "dark";
