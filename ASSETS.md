@@ -53,6 +53,14 @@ https://fonts.google.com) and declared with `@font-face` in `css/styles.css`.
 License notice: [`assets/fonts/LICENSE-fonts.txt`](assets/fonts/LICENSE-fonts.txt).
 Verify the licenses on each font's Google Fonts page.
 
+## Favicon
+
+| File | Details |
+|---|---|
+| `favicon.svg` | Lucide `circle-check` (ISC, see above) in white on a brand-green (`#2B7556`) rounded square. Used by modern browsers. |
+| `favicon.ico` | 32x32 PNG-in-ICO render of the SVG, for older browsers and the default `/favicon.ico` request. |
+| `apple-touch-icon.png` | 180x180 full-square render (no rounded corners; iOS rounds it itself). |
+
 ## Social preview image
 
 | File | Details |
