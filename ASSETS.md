@@ -48,8 +48,16 @@ Original files: `https://cdn.undraw.co/illustrations/<id>.svg`.
 | IBM Plex Sans | Headings | SIL Open Font License 1.1 |
 | Source Sans 3 | Body text | SIL Open Font License 1.1 |
 
-Loaded from https://fonts.google.com via `css/styles.css`. Verify the licenses
-on each font's Google Fonts page.
+Self-hosted from `assets/fonts/` (latin subset, woff2, downloaded from
+https://fonts.google.com) and declared with `@font-face` in `css/styles.css`.
+License notice: [`assets/fonts/LICENSE-fonts.txt`](assets/fonts/LICENSE-fonts.txt).
+Verify the licenses on each font's Google Fonts page.
+
+## Social preview image
+
+| File | Details |
+|---|---|
+| `assets/social/social-card.png` | 1200x630 PNG shared by all pages (`og:image`, `twitter:image`). Built from the unDraw "Healthy habit" illustration above, the site fonts, and the brand colors. |
 
 ## Checklist when adding a new asset
 
