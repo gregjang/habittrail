@@ -134,10 +134,15 @@ nav a[aria-current="page"] {
   text-align: center;
 }
 [aria-labelledby="intro-heading"] > * { margin: 0; }
-#intro-heading { max-width: 20ch; }
+#intro-heading {
+  max-width: 20ch;
+  text-wrap: balance; /* even line lengths when the title wraps */
+  overflow-wrap: break-word;
+}
 [aria-labelledby="intro-heading"] p:first-of-type {
   max-width: 56ch;
   font-size: 1.125rem;
+  text-wrap: pretty; /* avoids single-word last lines */
 }
 /* CTA gets extra room above it */
 [aria-labelledby="intro-heading"] p:last-of-type { margin-top: var(--space-s); }
@@ -145,17 +150,26 @@ nav a[aria-current="page"] {
 /* ---------- Feature cards ---------- */
 [aria-labelledby="features-heading"] ul {
   display: grid;
-  /* No fixed column count: as many equal columns as fit (3 at the 960px
-     content width), so adding or removing a card just reflows the grid. */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  grid-template-columns: 1fr; /* narrow: 1 column */
   gap: var(--space-l);
   margin: var(--space-l) 0 0;
   padding: 0;
   list-style: none;
 }
-/* Exactly 4 cards: balanced 2x2 instead of 3 + 1 (any other count keeps
-   the automatic layout above). Needs :has(); older browsers fall back to it. */
-@media (min-width: 560px) {
+/* Breakpoints: 1 column (< 600px), 2 columns (600-899px), 3 columns (900px+) */
+@media (min-width: 600px) {
+  [aria-labelledby="features-heading"] ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 900px) {
+  [aria-labelledby="features-heading"] ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* Exactly 4 cards: balanced 2x2 instead of 3 + 1 on wide screens.
+   Needs :has(); older browsers fall back to the 3-column rule. */
+@media (min-width: 900px) {
   [aria-labelledby="features-heading"] ul:has(> li:nth-child(4):last-child) {
     grid-template-columns: repeat(2, 1fr);
   }
