@@ -1,16 +1,17 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&family=Poppins:wght@600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600&family=Source+Sans+3:wght@400;500&display=swap");
 
 /* ---------- Design tokens ---------- */
 :root {
   --color-primary: #2F7D5B;
   --color-secondary: #F2A93B;
+  --color-secondary-soft: #FDF1DC; /* tint of secondary, for section backgrounds */
   --color-bg: #FBFAF6;
   --color-text: #1F2A24;
   --color-surface: #FFFFFF;
   --color-border: #E3E6DD;
 
-  --font-heading: "Poppins", system-ui, sans-serif;
-  --font-body: "Noto Sans KR", system-ui, sans-serif;
+  --font-heading: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --space-s: 8px;
   --space-m: 16px;
@@ -41,7 +42,10 @@ h1, h2, h3 {
   font-weight: 600;
   line-height: 1.25;
 }
-h1 { font-size: clamp(2rem, 5vw, 3rem); }
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--color-primary);
+}
 h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
 h3 { font-size: 1.125rem; }
 
@@ -57,13 +61,20 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- Layout ---------- */
 header,
-main > section,
 footer {
   width: min(100% - 2 * var(--space-m), var(--content-width));
   margin-inline: auto;
 }
 
-main > section { padding-block: var(--space-xl); }
+/* Every section is a full-width band with the same vertical rhythm;
+   content stays inside --content-width. Even bands use the secondary tint. */
+main > section {
+  padding: var(--space-xl)
+    max(var(--space-m), calc((100% - var(--content-width)) / 2));
+}
+main > section:nth-of-type(even) {
+  background: var(--color-secondary-soft);
+}
 
 /* ---------- Header / nav ---------- */
 header {
@@ -112,9 +123,6 @@ nav a[aria-current="page"] { border-bottom-color: var(--color-secondary); }
 
 /* ---------- Intro (hero) ---------- */
 #intro-heading { max-width: 16ch; }
-[aria-labelledby="intro-heading"] {
-  padding-block: var(--space-xl);
-}
 [aria-labelledby="intro-heading"] p:first-of-type {
   max-width: 56ch;
   font-size: 1.125rem;
@@ -139,19 +147,8 @@ nav a[aria-current="page"] { border-bottom-color: var(--color-secondary); }
 [aria-labelledby="features-heading"] li p { margin: 0; }
 
 /* ---------- Download call-to-action ---------- */
-#download {
-  padding: var(--space-xl) var(--space-l);
-  background: var(--color-primary);
-  color: #FFFFFF;
-  border-radius: var(--radius-card);
-  text-align: center;
-}
-#download .button {
-  background: var(--color-secondary);
-  color: var(--color-text);
-}
-#download .button:hover { background: #E59A28; }
-#download :focus-visible { outline-color: #FFFFFF; }
+#download { text-align: center; }
+#download p:not(:last-child) { margin-inline: auto; max-width: 48ch; }
 
 /* ---------- Help links ---------- */
 [aria-labelledby="help-heading"] ul {
@@ -171,5 +168,4 @@ footer p { margin: 0; }
 /* ---------- Small screens ---------- */
 @media (max-width: 480px) {
   nav ul { gap: var(--space-m); }
-  #download { padding-inline: var(--space-m); }
 }
