@@ -201,6 +201,19 @@ nav a[aria-current="page"] {
 }
 .faq li { margin-bottom: 0; }
 
+/* Feature icons (Lucide, inline SVG; color comes from currentColor) */
+.icon {
+  box-sizing: content-box;
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin-bottom: var(--space-m);
+  padding: var(--space-s);
+  border-radius: var(--radius-card);
+  background: var(--color-secondary-soft);
+  color: var(--color-primary);
+}
+
 /* ---------- Download call-to-action ---------- */
 #download { text-align: center; }
 #download p:not(:last-child) { margin-inline: auto; max-width: 48ch; }
