@@ -9,7 +9,9 @@
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="canonical" href="https://habittrail.example/">
-  <!-- TODO: replace https://habittrail.example with the real site address in the canonical, og:url and image URLs once the domain is known. -->
+  <link rel="alternate" hreflang="en" href="https://habittrail.example/">
+  <link rel="alternate" hreflang="ko" href="https://habittrail.example/ko/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://habittrail.example/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HabitTrail">
   <meta property="og:title" content="HabitTrail: Build better habits, one day at a time">
@@ -44,6 +46,7 @@
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="support.html">Support</a></li>
         <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="ko/index.html" lang="ko" hreflang="ko">한국어</a></li>
       </ul>
     </nav>
   </header>
@@ -85,31 +88,6 @@
       </ul>
     </section>
 
-    <section aria-labelledby="testimonials-heading">
-      <h2 id="testimonials-heading">What people might say</h2>
-      <p class="note">These are made-up sample quotes from imaginary people, shown as placeholders until we have real reviews.</p>
-      <ul class="testimonials">
-        <li>
-          <figure>
-            <blockquote><p>"I finally remembered to drink water. My plant is jealous."</p></blockquote>
-            <figcaption>Sample Person A (fictional)</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <blockquote><p>"Day 12 of reading before bed. The streak counter is oddly motivating."</p></blockquote>
-            <figcaption>Sample Person B (fictional)</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <blockquote><p>"Missed a day, shrugged, started again. No guilt trips from the app."</p></blockquote>
-            <figcaption>Sample Person C (fictional)</figcaption>
-          </figure>
-        </li>
-      </ul>
-    </section>
-
     <section aria-labelledby="faq-heading">
       <h2 id="faq-heading">New to HabitTrail?</h2>
       <ul class="faq">
@@ -131,12 +109,11 @@
     <section aria-labelledby="download-heading" id="download">
       <h2 id="download-heading">Start your trail today</h2>
       <p>Download HabitTrail and set up your first habit in under a minute.</p>
-      <!-- TODO: replace these placeholder links with the real App Store and Google Play URLs once the app is published. -->
       <ul class="store-links">
-        <li><a class="button" href="#download">Download for iOS</a></li>
-        <li><a class="button" href="#download">Download for Android</a></li>
+        <li><span class="button button-soon">iOS app: coming soon</span></li>
+        <li><span class="button button-soon">Android app: coming soon</span></li>
       </ul>
-      <p class="note">Store links are placeholders and will go live at launch.</p>
+      <p class="note">Download links will appear here when the app launches.</p>
       <img class="download-illustration" src="assets/illustrations/mobile-app.svg" alt="" width="960" height="814" loading="lazy">
     </section>
 

@@ -5,6 +5,39 @@
   var root = document.documentElement;
   root.classList.add("js");
 
+  /* ---------- Interface text (English / Korean, chosen by <html lang>) ---------- */
+  var STRINGS = {
+    en: {
+      darkTheme: "Dark theme",
+      menu: "Menu",
+      nameRequired: "Please enter your name.",
+      emailRequired: "Please enter your email address.",
+      emailSpaces: "Your email address can't contain spaces.",
+      emailNoAt: "Your email address is missing the @ symbol. It should look like name@example.com.",
+      emailManyAt: "Your email address can only contain one @ symbol.",
+      emailBeforeAt: "Please enter the part of your email address before the @ symbol.",
+      emailAfterAt: "Please enter the part of your email address after the @ symbol, such as example.com.",
+      emailDomain: "The domain in your email address looks incomplete. It should look like name@example.com.",
+      messageRequired: "Please enter a message so we know how to help.",
+      sendFailed: "Sorry, your message couldn't be sent. Your details are still here, so please try again in a moment."
+    },
+    ko: {
+      darkTheme: "다크 테마",
+      menu: "메뉴",
+      nameRequired: "이름을 입력해 주세요.",
+      emailRequired: "이메일 주소를 입력해 주세요.",
+      emailSpaces: "이메일 주소에는 공백을 넣을 수 없습니다.",
+      emailNoAt: "이메일 주소에 @ 기호가 없습니다. name@example.com 형식으로 입력해 주세요.",
+      emailManyAt: "이메일 주소에는 @ 기호를 하나만 사용할 수 있습니다.",
+      emailBeforeAt: "이메일 주소에서 @ 앞부분을 입력해 주세요.",
+      emailAfterAt: "이메일 주소에서 @ 뒷부분(예: example.com)을 입력해 주세요.",
+      emailDomain: "이메일 주소의 도메인이 올바르지 않은 것 같습니다. name@example.com 형식으로 입력해 주세요.",
+      messageRequired: "어떤 도움이 필요한지 알 수 있도록 메시지를 입력해 주세요.",
+      sendFailed: "죄송합니다. 메시지를 보내지 못했습니다. 입력한 내용은 그대로 남아 있으니 잠시 후 다시 시도해 주세요."
+    }
+  };
+  var T = STRINGS[(root.lang || "en").slice(0, 2).toLowerCase()] || STRINGS.en;
+
   /* ---------- Theme (remembered between visits) ---------- */
   var THEME_KEY = "habittrail-theme";
 
@@ -44,7 +77,7 @@
       var dark = currentTheme() === "dark";
       themeBtn.setAttribute("aria-pressed", String(dark));
       // Constant name; the pressed state carries on/off, so it is announced once.
-      themeBtn.textContent = "Dark theme";
+      themeBtn.textContent = T.darkTheme;
     }
     themeBtn.addEventListener("click", function () {
       var next = currentTheme() === "dark" ? "light" : "dark";
@@ -57,7 +90,7 @@
     var menuBtn = document.createElement("button");
     menuBtn.type = "button";
     menuBtn.className = "icon-button menu-toggle";
-    menuBtn.textContent = "Menu";
+    menuBtn.textContent = T.menu;
     menuBtn.setAttribute("aria-expanded", "false");
     nav.id = nav.id || "site-nav";
     menuBtn.setAttribute("aria-controls", nav.id);
@@ -116,21 +149,21 @@
 
     var checks = {
       name: function (v) {
-        if (!v) return "Please enter your name.";
+        if (!v) return T.nameRequired;
         return "";
       },
       email: function (v) {
-        if (!v) return "Please enter your email address.";
-        if (/\s/.test(v)) return "Your email address can't contain spaces.";
-        if (v.indexOf("@") === -1) return "Your email address is missing the @ symbol. It should look like name@example.com.";
-        if (v.indexOf("@") !== v.lastIndexOf("@")) return "Your email address can only contain one @ symbol.";
-        if (v.charAt(0) === "@") return "Please enter the part of your email address before the @ symbol.";
-        if (v.charAt(v.length - 1) === "@") return "Please enter the part of your email address after the @ symbol, such as example.com.";
-        if (!EMAIL_RE.test(v)) return "The domain in your email address looks incomplete. It should look like name@example.com.";
+        if (!v) return T.emailRequired;
+        if (/\s/.test(v)) return T.emailSpaces;
+        if (v.indexOf("@") === -1) return T.emailNoAt;
+        if (v.indexOf("@") !== v.lastIndexOf("@")) return T.emailManyAt;
+        if (v.charAt(0) === "@") return T.emailBeforeAt;
+        if (v.charAt(v.length - 1) === "@") return T.emailAfterAt;
+        if (!EMAIL_RE.test(v)) return T.emailDomain;
         return "";
       },
       message: function (v) {
-        if (!v) return "Please enter a message so we know how to help.";
+        if (!v) return T.messageRequired;
         return "";
       }
     };
@@ -181,7 +214,6 @@
       }
 
       // Send to the form's action URL when one is configured.
-      // TODO: no endpoint exists yet; until `action` is set, the message is NOT actually sent.
       var action = form.getAttribute("action");
       var request = action
         ? fetch(action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
@@ -196,7 +228,7 @@
         success.hidden = false;
         success.focus();
       }).catch(function () {
-        showFormError("Sorry, your message couldn't be sent. Your details are still here, so please try again in a moment.");
+        showFormError(T.sendFailed);
       }).then(function () {
         submitBtn.disabled = false;
       });
