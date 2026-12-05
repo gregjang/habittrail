@@ -378,7 +378,7 @@ footer p { margin: 0; }
   line-height: 1;
   color: var(--color-primary);
 }
-.faq-question[aria-expanded="true"]::after { content: "2"; }
+.faq-question[aria-expanded="true"]::after { content: "\2212"; }
 .faq-answer { margin-top: var(--space-m); }
 .faq-answer[hidden] { display: none; }
 .faq li h3 { margin-bottom: 0; }
